@@ -1,0 +1,123 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Payroll Manager</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: hsl(213, 76%, 88%);
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background: #8d4141;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0 15px;
+            box-sizing: border-box;
+        }
+
+        button {
+            padding: 12px;
+            background: #81a5f4;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .day {
+            background: #f1f5f9;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 8px;
+        }
+
+        #result {
+            margin-top: 20px;
+            font-weight: bold;
+            color: green;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+    <h2>PAYROLL MANAGER</h2>
+
+    <label>Nhân viên</label>
+    <input id="name" placeholder="Nhập tên">
+
+    <label>Lương mỗi giờ</label>
+    <input id="rate" type="number" value="25000">
+
+    <div id="days"></div>
+
+    <button onclick="addDay()">+ Thêm ngày</button>
+    <button onclick="minusDay()">- Xóa ngày</button>
+    <button onclick="calculate()">Tính lương</button>
+
+    <h3 id="result"></h3>
+</div>
+
+<script>
+let count = 0;
+
+function addDay() {
+    count++;
+
+    let div = document.createElement("div");
+    div.className = "day";
+
+    div.innerHTML = `
+        <h3>Ngày ${count}</h3>
+        Giờ làm:
+        <input type="number" class="hours" value="8">
+
+        Thưởng ngày:
+        <input type="number" class="bonus" value="0">
+    `;
+
+    document.getElementById("days").appendChild(div);
+}
+
+function minusDay() {
+    let days = document.getElementById("days").children;
+    if (days.length > 0) {
+        document.getElementById("days").removeChild(days[days.length - 1]);
+        count--;
+    }
+}
+
+function calculate() {
+    let name = document.getElementById("name").value;
+    let rate = Number(document.getElementById("rate").value);
+
+    let hours = document.querySelectorAll(".hours");
+    let bonuses = document.querySelectorAll(".bonus");
+
+    let total = 0;
+
+    for (let i = 0; i < hours.length; i++) {
+        total += Number(hours[i].value) * rate;
+        total += Number(bonuses[i].value);
+    }
+
+    document.getElementById("result").innerText =
+        name + " - Tổng lương: " +
+        total.toLocaleString("vi-VN") + " VNĐ";
+}
+
+addDay();
+</script>
+</body>
+</html>
